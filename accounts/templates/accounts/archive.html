@@ -1,0 +1,31 @@
+{% extends "accounts/base.html" %}
+{% block title %}الأرشيف الأكاديمي{% endblock %}
+
+{% block content %}
+{# الأرشيف الأكاديمي: قائمة المقررات #}
+<section class="card glass">
+    <div class="card__header">
+        <h1 class="h2">الأرشيف الأكاديمي</h1>
+        <div class="muted">ملفات + فيديوهات حسب المقرر</div>
+    </div>
+
+    <div class="table">
+        <div class="row row--head">
+            <div>المقرر</div>
+            <div>الكود</div>
+            <div>عدد الموارد</div>
+            <div></div>
+        </div>
+        {% for c in courses %}
+            <div class="row">
+                <div>{{ c.name }}</div>
+                <div class="muted">{{ c.code|default:"—" }}</div>
+                <div class="muted">{{ c.resources_count }}</div>
+                <div><a class="link" href="{% url 'course_detail' course_id=c.id %}">فتح</a></div>
+            </div>
+        {% empty %}
+            <div class="empty">لا توجد مقررات بعد. يمكن إضافة المقررات والملفات من لوحة الأدمن.</div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

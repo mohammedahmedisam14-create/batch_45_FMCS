@@ -1,0 +1,72 @@
+{% extends "accounts/base.html" %}
+{% block title %}الملف الشخصي{% endblock %}
+
+{% block content %}
+{# صفحة شخصية شبيهة بفيسبوك: غلاف + صورة + نبذة + منشورات الطالب #}
+<section class="card glass profile">
+    <div class="profile__cover">
+        {% if student.cover %}
+            <img class="cover" src="{{ student.cover.url }}" alt="">
+        {% else %}
+            <div class="cover cover--placeholder"></div>
+        {% endif %}
+        <div class="profile__avatarWrap">
+            {% if student.avatar %}
+                <img class="avatar avatar--xl" src="{{ student.avatar.url }}" alt="">
+            {% else %}
+                <div class="avatar avatar--xl avatar--placeholder"></div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="profile__body">
+        <div class="profile__top">
+            <div>
+                <h1 class="h1">{{ student.name }}</h1>
+                <div class="muted">الرقم الجامعي: {{ student.student_id }}</div>
+            </div>
+            <div class="actions">
+                <a class="btn btn--ghost" href="{% url 'profile_edit' %}">تعديل الملف</a>
+            </div>
+        </div>
+
+        {% if student.bio %}
+            <div class="bio">{{ student.bio|linebreaksbr }}</div>
+        {% else %}
+            <div class="muted">لا توجد نبذة بعد.</div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="grid">
+    <div class="stat">
+        <div class="stat__label">إجمالي المدفوع</div>
+        <div class="stat__value">{{ student.total_paid }}</div>
+    </div>
+    <div class="stat">
+        <div class="stat__label">الأسهم</div>
+        <div class="stat__value">{{ student.shares }}</div>
+    </div>
+    <div class="stat">
+        <div class="stat__label">الخصم</div>
+        <div class="stat__value">{{ student.discount }}</div>
+    </div>
+</section>
+
+<section class="card glass">
+    <div class="card__header">
+        <h2 class="h2">منشوراتي</h2>
+        <a class="btn btn--ghost" href="{% url 'feed' %}">الذهاب للـFeed</a>
+    </div>
+    <div class="stack">
+        {% for post in my_posts %}
+            <div class="postMini">
+                <div class="postMini__body">{{ post.body|truncatechars:180 }}</div>
+                <div class="muted">{{ post.created_at|date:"Y-m-d H:i" }} • {{ post.likes_count }} إعجاب</div>
+            </div>
+        {% empty %}
+            <div class="empty">لا توجد منشورات.</div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

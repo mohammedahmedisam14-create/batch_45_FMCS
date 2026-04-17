@@ -1,0 +1,36 @@
+{% extends "accounts/base.html" %}
+{% block title %}{{ course.name }}{% endblock %}
+
+{% block content %}
+{# تفاصيل مقرر: قائمة الموارد #}
+<section class="card glass">
+    <div class="card__header">
+        <div>
+            <h1 class="h2">{{ course.name }}</h1>
+            <div class="muted">{{ course.code|default:"" }}</div>
+        </div>
+        <a class="btn btn--ghost" href="{% url 'archive' %}">رجوع</a>
+    </div>
+
+    <div class="stack">
+        {% for r in resources %}
+            <div class="card glass">
+                <div class="card__header">
+                    <div class="h2">{{ r.title }}</div>
+                    <div class="muted">{{ r.created_at|date:"Y-m-d" }}</div>
+                </div>
+                <div class="actions">
+                    {% if r.file %}
+                        <a class="btn btn--primary" href="{{ r.file.url }}" target="_blank">تحميل الملف</a>
+                    {% endif %}
+                    {% if r.video_url %}
+                        <a class="btn btn--ghost" href="{{ r.video_url }}" target="_blank">مشاهدة الفيديو</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% empty %}
+            <div class="empty">لا توجد موارد لهذا المقرر بعد.</div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

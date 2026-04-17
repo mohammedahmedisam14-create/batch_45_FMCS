@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>أدخل بريدك الإلكتروني</title>
+</head>
+<body>
+    <h2>أدخل بريدك الإلكتروني لتفعيل الحساب</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">إرسال OTP</button>
+    </form>
+</body>
+</html>

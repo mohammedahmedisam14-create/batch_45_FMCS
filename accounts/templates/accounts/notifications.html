@@ -1,0 +1,36 @@
+{% extends "accounts/base.html" %}
+{% block title %}الإشعارات{% endblock %}
+
+{% block content %}
+{# الإشعارات: عرض + تعليم الكل كمقروء #}
+<section class="card glass">
+    <div class="card__header">
+        <h1 class="h2">الإشعارات</h1>
+        <form method="post">
+            {% csrf_token %}
+            <button class="btn btn--ghost" type="submit">تعليم الكل كمقروء</button>
+        </form>
+    </div>
+
+    <div class="stack">
+        {% for n in notifications %}
+            <div class="notice {% if not n.read %}notice--unread{% endif %}">
+                <div class="notice__row">
+                    <div class="notice__text">
+                        <span class="notice__verb">{{ n.verb }}</span>
+                        {% if n.actor %}
+                            <span class="muted">— {{ n.actor.username }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="muted">{{ n.created_at|date:"Y-m-d H:i" }}</div>
+                </div>
+                {% if n.post %}
+                    <div class="muted">منشور رقم #{{ n.post.id }}</div>
+                {% endif %}
+            </div>
+        {% empty %}
+            <div class="empty">لا توجد إشعارات.</div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

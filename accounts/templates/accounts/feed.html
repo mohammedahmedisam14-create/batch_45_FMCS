@@ -1,0 +1,112 @@
+{% extends "accounts/base.html" %}
+{% block title %}المنشورات{% endblock %}
+
+{% block content %}
+{# الـFeed: إنشاء منشور + عرض المنشورات + تفاعل (لايك/تعليق) #}
+<section class="layout">
+    <div class="col col--main">
+        <section class="card glass">
+            <div class="card__header">
+                <h1 class="h2">اكتب منشور</h1>
+            </div>
+            <form method="post" class="form">
+                {% csrf_token %}
+                <div class="field">
+                    {{ form.body }}
+                </div>
+                <div class="actions">
+                    <button class="btn btn--primary" type="submit">نشر</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="stack">
+            {% for post in posts %}
+                <article class="card glass post">
+                    <div class="post__header">
+                        <div class="post__meta">
+                            <div class="post__author">
+                                {% if post.author.student_profile.avatar %}
+                                    <img class="avatar" src="{{ post.author.student_profile.avatar.url }}" alt="">
+                                {% else %}
+                                    <div class="avatar avatar--placeholder"></div>
+                                {% endif %}
+                                <div>
+                                    <div class="post__name">
+                                        {% if post.author.student_profile %}{{ post.author.student_profile.name }}{% else %}{{ post.author.username }}{% endif %}
+                                        {% if post.pinned %}<span class="pill pill--pending">مثبت</span>{% endif %}
+                                    </div>
+                                    <div class="muted">{{ post.created_at|date:"Y-m-d H:i" }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post__body">{{ post.body|linebreaksbr }}</div>
+
+                    <div class="post__stats muted">
+                        <span>{{ post.likes_count }} إعجاب</span>
+                        <span>•</span>
+                        <span>{{ post.comments_count }} تعليق</span>
+                    </div>
+
+                    <div class="post__actions">
+                        <a class="btn btn--ghost" href="{% url 'post_like' post_id=post.id %}">
+                            {% if post.is_liked %}إلغاء الإعجاب{% else %}إعجاب{% endif %}
+                        </a>
+                    </div>
+
+                    <form method="post" action="{% url 'post_comment' post_id=post.id %}" class="commentbox">
+                        {% csrf_token %}
+                        <input type="text" name="body" placeholder="اكتب تعليق..." maxlength="500">
+                        <button class="btn btn--primary" type="submit">إرسال</button>
+                    </form>
+
+                    <div class="comments">
+                        {% for c in post.comments.all|slice:":3" %}
+                            <div class="comment">
+                                <div class="comment__meta">
+                                    <span class="comment__name">
+                                        {% if c.author.student_profile %}{{ c.author.student_profile.name }}{% else %}{{ c.author.username }}{% endif %}
+                                    </span>
+                                    <span class="muted">{{ c.created_at|date:"H:i" }}</span>
+                                </div>
+                                <div class="comment__body">{{ c.body }}</div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </article>
+            {% empty %}
+                <div class="card glass empty">لا توجد منشورات بعد.</div>
+            {% endfor %}
+        </section>
+    </div>
+
+    <aside class="col col--side">
+        <section class="card glass">
+            <div class="card__header">
+                <h2 class="h2">مساحتك</h2>
+            </div>
+            {% if current_student %}
+                <div class="profileMini">
+                    {% if current_student.avatar %}
+                        <img class="avatar avatar--lg" src="{{ current_student.avatar.url }}" alt="">
+                    {% else %}
+                        <div class="avatar avatar--lg avatar--placeholder"></div>
+                    {% endif %}
+                    <div>
+                        <div class="profileMini__name">{{ current_student.name }}</div>
+                        <div class="muted">{{ current_student.student_id }}</div>
+                    </div>
+                </div>
+                <div class="actions">
+                    <a class="btn btn--ghost" href="{% url 'profile' %}">فتح الملف</a>
+                    <a class="btn btn--ghost" href="{% url 'profile_edit' %}">تعديل</a>
+                </div>
+            {% else %}
+                <div class="muted">الحساب الحالي ليس مربوطًا بملف طالب.</div>
+            {% endif %}
+        </section>
+    </aside>
+</section>
+{% endblock %}

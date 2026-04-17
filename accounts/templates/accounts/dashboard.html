@@ -1,0 +1,69 @@
+{% extends "accounts/base.html" %}
+{% block title %}لوحة الطالب{% endblock %}
+
+{% block content %}
+{# لوحة الطالب: ملخص + عمليات #}
+<section class="hero">
+    <div>
+        <h1 class="h1">مرحبًا {{ student.name }}</h1>
+        <div class="muted">الرقم الجامعي: {{ student.student_id }}</div>
+    </div>
+    <div class="hero__actions">
+        <a class="btn btn--primary" href="{% url 'upload_receipt' %}">رفع إيصال</a>
+    </div>
+</section>
+
+{# ملخص الرصيد/الأسهم/الخصم #}
+<section class="grid">
+    <div class="stat">
+        <div class="stat__label">الرصيد (إجمالي المدفوع)</div>
+        <div class="stat__value">{{ student.total_paid }}</div>
+    </div>
+    <div class="stat">
+        <div class="stat__label">الأسهم</div>
+        <div class="stat__value">{{ student.shares }}</div>
+    </div>
+    <div class="stat">
+        <div class="stat__label">الخصم</div>
+        <div class="stat__value">{{ student.discount }}</div>
+    </div>
+</section>
+
+<section class="card">
+    <div class="card__header">
+        <h2 class="h2">العمليات</h2>
+    </div>
+
+    {# جدول العمليات #}
+    <div class="table">
+        <div class="row row--head">
+            <div>التاريخ</div>
+            <div>المبلغ</div>
+            <div>الحالة</div>
+            <div>الإيصال</div>
+        </div>
+        {% for t in transactions %}
+            <div class="row">
+                <div>{{ t.date|date:"Y-m-d H:i" }}</div>
+                <div>{{ t.amount }}</div>
+                <div>
+                    {% if t.approved %}
+                        <span class="pill pill--ok">مقبولة</span>
+                    {% else %}
+                        <span class="pill pill--pending">Pending</span>
+                    {% endif %}
+                </div>
+                <div>
+                    {% if t.receipt %}
+                        <a class="link" href="{{ t.receipt.url }}" target="_blank">عرض</a>
+                    {% else %}
+                        <span class="muted">—</span>
+                    {% endif %}
+                </div>
+            </div>
+        {% empty %}
+            <div class="empty">لا توجد عمليات حتى الآن.</div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

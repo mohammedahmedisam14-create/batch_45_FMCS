@@ -1,0 +1,32 @@
+{% extends "accounts/base.html" %}
+{% block title %}تعديل الملف{% endblock %}
+
+{% block content %}
+{# تعديل الملف الشخصي: الاسم/نبذة/صورة/غلاف #}
+<section class="card glass card--narrow">
+    <h1 class="h1">تعديل الملف</h1>
+    <form method="post" enctype="multipart/form-data" class="form">
+        {% csrf_token %}
+        <div class="field">
+            <label class="label" for="{{ form.name.id_for_label }}">الاسم</label>
+            {{ form.name }}
+        </div>
+        <div class="field">
+            <label class="label" for="{{ form.bio.id_for_label }}">النبذة</label>
+            {{ form.bio }}
+        </div>
+        <div class="field">
+            <label class="label" for="{{ form.avatar.id_for_label }}">الصورة الشخصية</label>
+            {{ form.avatar }}
+        </div>
+        <div class="field">
+            <label class="label" for="{{ form.cover.id_for_label }}">الغلاف</label>
+            {{ form.cover }}
+        </div>
+        <div class="actions">
+            <button class="btn btn--primary" type="submit">حفظ</button>
+            <a class="btn btn--ghost" href="{% url 'profile' %}">رجوع</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "accounts/base.html" %}
+{% block title %}الطلبات{% endblock %}
+
+{% block content %}
+{# الطلبات: قائمة طلبات الطالب + زر إنشاء #}
+<section class="card glass">
+    <div class="card__header">
+        <h1 class="h2">الطلبات</h1>
+        <a class="btn btn--primary" href="{% url 'ticket_create' %}">طلب جديد</a>
+    </div>
+
+    <div class="table">
+        <div class="row row--head">
+            <div>الوقت</div>
+            <div>العنوان</div>
+            <div>الحالة</div>
+            <div></div>
+        </div>
+        {% for t in tickets %}
+            <div class="row">
+                <div class="muted">{{ t.created_at|date:"Y-m-d H:i" }}</div>
+                <div>{{ t.subject }}</div>
+                <div><span class="pill pill--pending">{{ t.status }}</span></div>
+                <div class="muted">#{{ t.id }}</div>
+            </div>
+        {% empty %}
+            <div class="empty">لا توجد طلبات.</div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

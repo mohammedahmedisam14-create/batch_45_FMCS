@@ -1,0 +1,24 @@
+{% extends "accounts/base.html" %}
+{% block title %}طلب جديد{% endblock %}
+
+{% block content %}
+{# إنشاء طلب مباشر للإدارة #}
+<section class="card glass card--narrow">
+    <h1 class="h1">طلب جديد</h1>
+    <form method="post" class="form">
+        {% csrf_token %}
+        <div class="field">
+            <label class="label" for="{{ form.subject.id_for_label }}">العنوان</label>
+            {{ form.subject }}
+        </div>
+        <div class="field">
+            <label class="label" for="{{ form.body.id_for_label }}">التفاصيل</label>
+            {{ form.body }}
+        </div>
+        <div class="actions">
+            <button class="btn btn--primary" type="submit">إرسال</button>
+            <a class="btn btn--ghost" href="{% url 'tickets' %}">رجوع</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

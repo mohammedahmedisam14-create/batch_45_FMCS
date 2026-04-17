@@ -1,0 +1,23 @@
+{% extends "accounts/base.html" %}
+{% block title %}تسجيل الدخول{% endblock %}
+
+{% block content %}
+{# تسجيل الدخول: اسم المستخدم وكلمة المرور = الرقم الجامعي #}
+<section class="card card--narrow">
+    <h1 class="h1">تسجيل الدخول</h1>
+    <p class="muted">اسم المستخدم وكلمة المرور هما الرقم الجامعي.</p>
+
+    <form method="post" class="form">
+        {% csrf_token %}
+        <div class="field">
+            <label class="label" for="{{ form.student_id.id_for_label }}">{{ form.student_id.label }}</label>
+            {{ form.student_id }}
+        </div>
+        <div class="field">
+            <label class="label" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+            {{ form.password }}
+        </div>
+        <button class="btn btn--primary" type="submit">دخول</button>
+    </form>
+</section>
+{% endblock %}

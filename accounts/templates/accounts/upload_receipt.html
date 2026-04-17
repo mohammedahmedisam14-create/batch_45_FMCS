@@ -1,0 +1,26 @@
+{% extends "accounts/base.html" %}
+{% block title %}رفع إيصال{% endblock %}
+
+{% block content %}
+{# رفع إيصال: إنشاء Transaction بحالة Pending #}
+<section class="card card--narrow">
+    <h1 class="h1">رفع إيصال</h1>
+    <p class="muted">سيتم تسجيل العملية كـ Pending حتى تتم الموافقة من الأدمن.</p>
+
+    <form method="post" enctype="multipart/form-data" class="form">
+        {% csrf_token %}
+        <div class="field">
+            <label class="label" for="{{ form.amount.id_for_label }}">المبلغ</label>
+            {{ form.amount }}
+        </div>
+        <div class="field">
+            <label class="label" for="{{ form.receipt.id_for_label }}">صورة الإيصال</label>
+            {{ form.receipt }}
+        </div>
+        <div class="actions">
+            <button class="btn btn--primary" type="submit">إرسال</button>
+            <a class="btn btn--ghost" href="{% url 'dashboard' %}">رجوع</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>التحقق من OTP</title>
+</head>
+<body>
+    <h2>أدخل كود التحقق الذي وصل لبريدك الإلكتروني</h2>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="otp" placeholder="أدخل الكود هنا" required />
+        <button type="submit">تحقق</button>
+    </form>
+</body>
+</html>
